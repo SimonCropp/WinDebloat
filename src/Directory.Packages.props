@@ -16,11 +16,11 @@
     <PackageVersion Include="System.CommandLine" Version="3.0.0" />
     <PackageVersion Include="System.Management" Version="11.0.0" />
     <PackageVersion Include="System.ServiceProcess.ServiceController" Version="11.0.0" />
-    <PackageVersion Include="Verify.TUnit" Version="33.7.2" />
+    <PackageVersion Include="Verify.TUnit" Version="33.7.3" />
     <PackageVersion Include="Argon" Version="0.38.2" />
     <PackageVersion Include="DiffEngine" Version="21.2.1" />
     <PackageVersion Include="EmptyFiles" Version="8.20.1" />
     <PackageVersion Include="SimpleInfoName" Version="3.2.1" />
-    <PackageVersion Include="Verify" Version="33.7.2" />
+    <PackageVersion Include="Verify" Version="33.7.3" />
   </ItemGroup>
 </Project>
