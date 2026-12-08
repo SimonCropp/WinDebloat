@@ -3,7 +3,7 @@
     [Test]
     public void Full()
     {
-        var md = Path.Combine(ProjectFiles.SolutionDirectory, "actions.include.md");
+        var md = ProjectFiles.SolutionDirectory + "actions.include.md";
         File.Delete(md);
 
         using var writer = File.CreateText(md);
