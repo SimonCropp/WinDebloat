@@ -6,8 +6,8 @@
   <ItemGroup>
     <PackageVersion Include="CliWrap" Version="3.10.5" />
     <PackageVersion Include="MarkdownSnippets.MsBuild" Version="30.0.1" />
-    <PackageVersion Include="ProjectDefaults" Version="1.0.193" />
-    <PackageVersion Include="ProjectFiles" Version="1.7.0" />
+    <PackageVersion Include="ProjectDefaults" Version="1.0.194" />
+    <PackageVersion Include="ProjectFiles" Version="1.8.0" />
     <PackageVersion Include="Sbom" Version="1.0.0" />
     <PackageVersion Include="Serilog" Version="4.4.2" />
     <PackageVersion Include="Serilog.Sinks.Console" Version="6.1.2" />
