@@ -142,9 +142,24 @@ Extends the existing `Lock Screen Ads` group's ContentDeliveryManager usage.
 - **Location, Find My Device, Snap Layouts, mouse acceleration, Sticky Keys, Storage Sense, fast startup**
   (Win11Debloat includes these) — UX/feature *preferences*, not bloat or telemetry. Off-brand for WinDebloat
   and they invite "why did it change my mouse?" complaints.
-- **Telemetry scheduled tasks** (Microsoft Compatibility Appraiser, Consolidator, UsbCeip) — high value, but
-  WinDebloat has **no scheduled-task job type**. Would require a new `DisableScheduledTaskJob`. Possible future
-  enhancement, not a quick add.
+- **Telemetry scheduled tasks** — ✅ DONE. Added a `DisableScheduledTaskJob` (Task Scheduler COM API,
+  skips missing tasks, warns on access denied). Task choices were based on each task's own description on 26300.
+  - `Telemetry` group (default): the three `\Microsoft\Windows\Application Experience` tasks that run
+    `CompatTelRunner.exe` ("Microsoft Compatibility Telemetry"): `Microsoft Compatibility Appraiser` (older
+    builds), `Microsoft Compatibility Appraiser Exp`, and `MareBackup`. Plus CEIP `Consolidator` and `UsbCeip`,
+    `Autochk\Proxy`, `DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector`, `Device Information\Device`
+    and `Device User`, `Feedback\Siuf\DmClient` and `DmClientOnScenarioDownload`, and
+    `Sustainability\SustainabilityTelemetry`.
+  - Policies added to `Telemetry`, verified in `AppCompat.admx` / `ICM.admx`: `AITEnable` = `0`,
+    `DisableInventory` = `1`, and `SQMClient\Windows\CEIPEnable` = `0`.
+  - `Maps` group: `MapsToastTask`, `MapsUpdateTask`. `Xbox` group: `\Microsoft\XblGameSave\XblGameSaveTask`.
+  - Note: on 26300 both appraiser tasks showed "never run", so `CompatTelRunner.exe` was started by something
+    other than these tasks (probably Windows Update's upgrade check). Disabling the tasks may not stop it
+    completely.
+  - Optional `Error Reporting` group (Id `ErrorReporting`): `Windows Error Reporting\QueueReporting`, which uploads
+    crash reports. Optional since it's a trade-off. Deliberately left alone: `PcaPatchDbTask` / `SdbinstMergeDbTask` (maintain compatibility-fix
+    databases, so disabling could break older apps), `Flighting\FeatureConfig\UsageData*` (part of feature
+    rollout), `StartupAppTask`, `Power Efficiency Diagnostics\AnalyzeSystem`, the Office tasks.
 
 ---
 

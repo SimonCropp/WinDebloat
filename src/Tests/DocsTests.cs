@@ -124,6 +124,27 @@
 
                      """);
                 break;
+            case DisableScheduledTaskJob disableScheduledTaskJob:
+                writer.WriteLine(
+                    $"""
+                     Disables the scheduled task `{disableScheduledTaskJob.Path}\{disableScheduledTaskJob.Name}`.
+
+                     {headingLevel} Command to manually apply:
+
+                     ```ps
+                     Disable-ScheduledTask -TaskPath "{disableScheduledTaskJob.Path}\"`
+                                           -TaskName "{disableScheduledTaskJob.Name}"
+                     ```
+
+                     {headingLevel} Command to manually revert:
+
+                     ```ps
+                     Enable-ScheduledTask -TaskPath "{disableScheduledTaskJob.Path}\"`
+                                          -TaskName "{disableScheduledTaskJob.Name}"
+                     ```
+
+                     """);
+                break;
             case RegistryValueJob registryJob:
                 writer.WriteLine(
                     $"""

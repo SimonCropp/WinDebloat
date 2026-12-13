@@ -34,6 +34,7 @@ Tests run on Microsoft.Testing.Platform (set in `global.json`), so VSTest option
 - `UninstallByNameJob` / `UninstallByIdJob` — remove apps via WinGet
 - `InstallByNameJob` / `InstallByIdJob` — install apps via WinGet
 - `DisableServiceJob` — stop and disable Windows services
+- `DisableScheduledTaskJob` — stop and disable scheduled tasks via the Task Scheduler COM API
 - `EnvironmentVariableJob` — set machine-level environment variables
 
 **Groups:** Jobs are organized into `Group` records (Name, Id, IsDefault, Jobs). Default groups run automatically; non-default groups require `--include`. Groups are defined in `Program_Groups.cs` as a static list.
