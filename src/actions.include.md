@@ -22,6 +22,7 @@
  * [Edge Desktop Search Bar](#edge-desktop-search-bar)
  * [Edge Default Location To Blank](#edge-default-location-to-blank) (optional)
  * [EdgeRecommendations](#edgerecommendations)
+ * [Error Reporting](#error-reporting) (optional)
  * [Explorer 3D Objects](#explorer-3d-objects)
  * [Explorer Classic Menu](#explorer-classic-menu) (optional)
  * [Feedback Hub](#feedback-hub)
@@ -2361,6 +2362,32 @@ Remove-ItemProperty -Path "Registry::HKCU\SOFTWARE\Policies\Microsoft\Edge"`
 
  * [Set new tab to blank](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#newtabpagelocation)
 
+
+
+### Error Reporting
+
+Id to include: `ErrorReporting`
+
+Disables the scheduled task `\Microsoft\Windows\Windows Error Reporting\QueueReporting`.
+
+#### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Windows Error Reporting\"`
+                      -TaskName "QueueReporting"
+```
+
+#### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Windows Error Reporting\"`
+                     -TaskName "QueueReporting"
+```
+
+#### Notes:
+
+* Runs `wermgr.exe -upload`, which processes queued Windows Error Reporting reports and uploads crash reports to Microsoft
+* Optional since crash reports help Microsoft find and fix the cause of crashes
 
 
 ### Explorer Classic Menu

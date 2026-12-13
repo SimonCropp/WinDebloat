@@ -156,8 +156,8 @@ Extends the existing `Lock Screen Ads` group's ContentDeliveryManager usage.
   - Note: on 26300 both appraiser tasks showed "never run", so `CompatTelRunner.exe` was started by something
     other than these tasks (probably Windows Update's upgrade check). Disabling the tasks may not stop it
     completely.
-  - Not added: `Windows Error Reporting\QueueReporting` (uploads crash reports; a trade-off, so a candidate for an
-    optional group). Deliberately left alone: `PcaPatchDbTask` / `SdbinstMergeDbTask` (maintain compatibility-fix
+  - Optional `Error Reporting` group (Id `ErrorReporting`): `Windows Error Reporting\QueueReporting`, which uploads
+    crash reports. Optional since it's a trade-off. Deliberately left alone: `PcaPatchDbTask` / `SdbinstMergeDbTask` (maintain compatibility-fix
     databases, so disabling could break older apps), `Flighting\FeatureConfig\UsageData*` (part of feature
     rollout), `StartupAppTask`, `Power Efficiency Diagnostics\AnalyzeSystem`, the Office tasks.
 

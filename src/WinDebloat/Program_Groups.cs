@@ -303,6 +303,17 @@
                 * Disables "Switch default search engine Microsoft Bing in Chrome" <br><img src="/src/SwitchToBingInChrome.png" height="200px">
                 """)),
         new(
+            "Error Reporting",
+            false,
+            new DisableScheduledTaskJob(
+                @"\Microsoft\Windows\Windows Error Reporting",
+                "QueueReporting",
+                Notes:
+                """
+                * Runs `wermgr.exe -upload`, which processes queued Windows Error Reporting reports and uploads crash reports to Microsoft
+                * Optional since crash reports help Microsoft find and fix the cause of crashes
+                """)),
+        new(
             "Explorer 3D Objects",
             true,
             new RegistryKeyJob(
