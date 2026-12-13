@@ -142,9 +142,14 @@ Extends the existing `Lock Screen Ads` group's ContentDeliveryManager usage.
 - **Location, Find My Device, Snap Layouts, mouse acceleration, Sticky Keys, Storage Sense, fast startup**
   (Win11Debloat includes these) — UX/feature *preferences*, not bloat or telemetry. Off-brand for WinDebloat
   and they invite "why did it change my mouse?" complaints.
-- **Telemetry scheduled tasks** (Microsoft Compatibility Appraiser, Consolidator, UsbCeip) — high value, but
-  WinDebloat has **no scheduled-task job type**. Would require a new `DisableScheduledTaskJob`. Possible future
-  enhancement, not a quick add.
+- **Telemetry scheduled tasks** — ✅ PARTLY DONE. Added a `DisableScheduledTaskJob` (Task Scheduler COM API,
+  skips missing tasks, warns on access denied) and, in the default `Telemetry` group, disabled the three
+  `\Microsoft\Windows\Application Experience` tasks that run `CompatTelRunner.exe` ("Microsoft Compatibility
+  Telemetry"): `Microsoft Compatibility Appraiser` (older builds), `Microsoft Compatibility Appraiser Exp`, and
+  `MareBackup`. Also added the `AITEnable` = `0` and `DisableInventory` = `1` AppCompat policies (verified in
+  `AppCompat.admx`). Still TODO: the Customer Experience Improvement Program tasks (Consolidator, UsbCeip).
+  Note: on 26300 both appraiser tasks showed "never run", so `CompatTelRunner.exe` was started by something other
+  than these tasks (probably Windows Update's upgrade check). Disabling the tasks may not stop it completely.
 
 ---
 

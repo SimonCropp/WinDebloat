@@ -740,7 +740,49 @@
                     1,
                     "Start_TrackProgs",
                     Notes: " * Stops tracking app launches used for `Most used` in the Start menu and search"),
-                new DisableServiceJob("DiagTrack")
+                new DisableServiceJob("DiagTrack"),
+                new RegistryValueJob(
+                    RegistryHive.LocalMachine,
+                    @"SOFTWARE\Policies\Microsoft\Windows\AppCompat",
+                    "AITEnable",
+                    0,
+                    1,
+                    "AITEnable",
+                    Notes:
+                    """
+                    * Turns off the Application Telemetry engine, which tracks how applications use Windows components
+                    * Group policy: `Computer Configuration` > `Administrative Templates` > `Windows Components` > `Application Compatibility` > `Turn off Application Telemetry`
+                    * [Policy CSP - ADMX_AppCompat](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat#appcompatturnoffapplicationimpacttelemetry)
+                    """),
+                new RegistryValueJob(
+                    RegistryHive.LocalMachine,
+                    @"SOFTWARE\Policies\Microsoft\Windows\AppCompat",
+                    "DisableInventory",
+                    1,
+                    0,
+                    "DisableInventory",
+                    Notes:
+                    """
+                    * Turns off the Inventory Collector, which inventories applications, files, devices, and drivers and sends the information to Microsoft
+                    * Group policy: `Computer Configuration` > `Administrative Templates` > `Windows Components` > `Application Compatibility` > `Turn off Inventory Collector`
+                    * [Policy CSP - ADMX_AppCompat](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat#appcompatturnoffprograminventory)
+                    """),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Application Experience",
+                    "Microsoft Compatibility Appraiser",
+                    Notes:
+                    """
+                    * Runs `CompatTelRunner.exe` (shown as `Microsoft Compatibility Telemetry` in Task Manager) to collect compatibility telemetry
+                    * Exists on older builds of Windows. Skipped when the task does not exist
+                    """),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Application Experience",
+                    "Microsoft Compatibility Appraiser Exp",
+                    Notes: " * Runs `CompatTelRunner.exe` (shown as `Microsoft Compatibility Telemetry` in Task Manager) to collect compatibility telemetry"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Application Experience",
+                    "MareBackup",
+                    Notes: " * Runs `CompatTelRunner.exe` (shown as `Microsoft Compatibility Telemetry` in Task Manager) to update the software inventory, run the compatibility appraiser, and back up compatibility data")
             ]),
         new(
             "Text and Image Generation",

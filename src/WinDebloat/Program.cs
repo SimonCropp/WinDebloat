@@ -126,6 +126,9 @@
             case DisableServiceJob disableServiceJob:
                 HandleDisableService(disableServiceJob);
                 break;
+            case DisableScheduledTaskJob disableScheduledTaskJob:
+                HandleDisableScheduledTask(disableScheduledTaskJob);
+                break;
             case DeleteDirectoryJob deleteDirectoryJob:
                 HandleDeleteDirectory(deleteDirectoryJob);
                 break;
@@ -176,6 +179,42 @@
 
         using var managementObject = new ManagementObject($"Win32_Service.Name=\"{name}\"");
         managementObject.InvokeMethod("ChangeStartMode", ["Disabled"]);
+    }
+
+    public static void HandleDisableScheduledTask(DisableScheduledTaskJob job)
+    {
+        var (path, name, _) = job;
+        Log.Information("DisableScheduledTask: {Name}", name);
+        var task = ScheduledTasks.Find(path, name);
+        if (task is null)
+        {
+            Log.Information(@"Skipped disabling scheduled task {Path}\{Name} since it does not exist", path, name);
+            return;
+        }
+
+        bool enabled = task.Enabled;
+        if (!enabled)
+        {
+            Log.Information(@"Skipped disabling scheduled task {Path}\{Name} since already disabled", path, name);
+            return;
+        }
+
+        try
+        {
+            int state = task.State;
+            if (state == ScheduledTasks.Running)
+            {
+                task.Stop(0);
+            }
+
+            task.Enabled = false;
+            Log.Information(@"Disabled scheduled task {Path}\{Name}", path, name);
+        }
+        catch (Exception exception) when (exception.HResult == ScheduledTasks.AccessDenied)
+        {
+            // Skip rather than abort the whole run
+            Log.Warning(@"Skipped disabling scheduled task {Path}\{Name} since access was denied", path, name);
+        }
     }
 
     static async Task HandleUninstall(UninstallByNameJob job)

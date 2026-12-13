@@ -1237,6 +1237,130 @@ Start-Service -Name "DiagTrack"
 ```
 
 
+#### AITEnable
+
+##### Command to manually apply:
+
+```ps
+Set-ItemProperty -Path "Registry::HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat"`
+                 -Name "AITEnable"`
+                 -Type "DWord"`
+                 -Value "0"
+```
+
+##### Command to manually revert:
+
+```ps
+Set-ItemProperty -Path "Registry::HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat"`
+                 -Name "AITEnable"`
+                 -Type "DWord"`
+                 -Value "1"
+```
+
+##### Notes:
+
+* Turns off the Application Telemetry engine, which tracks how applications use Windows components
+* Group policy: `Computer Configuration` > `Administrative Templates` > `Windows Components` > `Application Compatibility` > `Turn off Application Telemetry`
+* [Policy CSP - ADMX_AppCompat](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat#appcompatturnoffapplicationimpacttelemetry)
+
+
+#### DisableInventory
+
+##### Command to manually apply:
+
+```ps
+Set-ItemProperty -Path "Registry::HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat"`
+                 -Name "DisableInventory"`
+                 -Type "DWord"`
+                 -Value "1"
+```
+
+##### Command to manually revert:
+
+```ps
+Set-ItemProperty -Path "Registry::HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat"`
+                 -Name "DisableInventory"`
+                 -Type "DWord"`
+                 -Value "0"
+```
+
+##### Notes:
+
+* Turns off the Inventory Collector, which inventories applications, files, devices, and drivers and sends the information to Microsoft
+* Group policy: `Computer Configuration` > `Administrative Templates` > `Windows Components` > `Application Compatibility` > `Turn off Inventory Collector`
+* [Policy CSP - ADMX_AppCompat](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat#appcompatturnoffprograminventory)
+
+
+#### Microsoft Compatibility Appraiser
+
+Disables the scheduled task `\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Application Experience\"`
+                      -TaskName "Microsoft Compatibility Appraiser"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Application Experience\"`
+                     -TaskName "Microsoft Compatibility Appraiser"
+```
+
+##### Notes:
+
+* Runs `CompatTelRunner.exe` (shown as `Microsoft Compatibility Telemetry` in Task Manager) to collect compatibility telemetry
+* Exists on older builds of Windows. Skipped when the task does not exist
+
+
+#### Microsoft Compatibility Appraiser Exp
+
+Disables the scheduled task `\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser Exp`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Application Experience\"`
+                      -TaskName "Microsoft Compatibility Appraiser Exp"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Application Experience\"`
+                     -TaskName "Microsoft Compatibility Appraiser Exp"
+```
+
+##### Notes:
+
+ * Runs `CompatTelRunner.exe` (shown as `Microsoft Compatibility Telemetry` in Task Manager) to collect compatibility telemetry
+
+
+#### MareBackup
+
+Disables the scheduled task `\Microsoft\Windows\Application Experience\MareBackup`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Application Experience\"`
+                      -TaskName "MareBackup"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Application Experience\"`
+                     -TaskName "MareBackup"
+```
+
+##### Notes:
+
+ * Runs `CompatTelRunner.exe` (shown as `Microsoft Compatibility Telemetry` in Task Manager) to update the software inventory, run the compatibility appraiser, and back up compatibility data
+
+
 
 ### Tips
 
