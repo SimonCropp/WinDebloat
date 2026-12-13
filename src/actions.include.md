@@ -689,6 +689,52 @@ Start-Service -Name "MapsBroker"
 ```
 
 
+#### MapsToastTask
+
+Disables the scheduled task `\Microsoft\Windows\Maps\MapsToastTask`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Maps\"`
+                      -TaskName "MapsToastTask"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Maps\"`
+                     -TaskName "MapsToastTask"
+```
+
+##### Notes:
+
+ * Shows Maps related notifications
+
+
+#### MapsUpdateTask
+
+Disables the scheduled task `\Microsoft\Windows\Maps\MapsUpdateTask`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Maps\"`
+                      -TaskName "MapsUpdateTask"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Maps\"`
+                     -TaskName "MapsUpdateTask"
+```
+
+##### Notes:
+
+ * Checks for updates to maps downloaded for offline use
+
+
 
 ### Media Player
 
@@ -1361,6 +1407,240 @@ Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Application Experience\"`
  * Runs `CompatTelRunner.exe` (shown as `Microsoft Compatibility Telemetry` in Task Manager) to update the software inventory, run the compatibility appraiser, and back up compatibility data
 
 
+#### CEIPEnable
+
+##### Command to manually apply:
+
+```ps
+Set-ItemProperty -Path "Registry::HKLM\SOFTWARE\Policies\Microsoft\SQMClient\Windows"`
+                 -Name "CEIPEnable"`
+                 -Type "DWord"`
+                 -Value "0"
+```
+
+##### Command to manually revert:
+
+```ps
+Set-ItemProperty -Path "Registry::HKLM\SOFTWARE\Policies\Microsoft\SQMClient\Windows"`
+                 -Name "CEIPEnable"`
+                 -Type "DWord"`
+                 -Value "1"
+```
+
+##### Notes:
+
+* Opts all users out of the Windows Customer Experience Improvement Program (CEIP), which collects hardware configuration and usage data
+* The CEIP scheduled tasks below, the Application Telemetry engine, and the Inventory Collector do nothing when CEIP is off
+* Group policy: `Computer Configuration` > `Administrative Templates` > `System` > `Internet Communication Management` > `Internet Communication settings` > `Turn off Windows Customer Experience Improvement Program`
+
+
+#### Consolidator
+
+Disables the scheduled task `\Microsoft\Windows\Customer Experience Improvement Program\Consolidator`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Customer Experience Improvement Program\"`
+                      -TaskName "Consolidator"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Customer Experience Improvement Program\"`
+                     -TaskName "Consolidator"
+```
+
+##### Notes:
+
+ * Runs `wsqmcons.exe`, which collects and sends CEIP usage data to Microsoft
+
+
+#### UsbCeip
+
+Disables the scheduled task `\Microsoft\Windows\Customer Experience Improvement Program\UsbCeip`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Customer Experience Improvement Program\"`
+                      -TaskName "UsbCeip"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Customer Experience Improvement Program\"`
+                     -TaskName "UsbCeip"
+```
+
+##### Notes:
+
+ * Collects USB statistics and sends them to Microsoft as part of CEIP
+
+
+#### Proxy
+
+Disables the scheduled task `\Microsoft\Windows\Autochk\Proxy`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Autochk\"`
+                      -TaskName "Proxy"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Autochk\"`
+                     -TaskName "Proxy"
+```
+
+##### Notes:
+
+ * Collects and uploads autochk (disk check) usage data as part of CEIP
+
+
+#### Microsoft-Windows-DiskDiagnosticDataCollector
+
+Disables the scheduled task `\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\DiskDiagnostic\"`
+                      -TaskName "Microsoft-Windows-DiskDiagnosticDataCollector"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\DiskDiagnostic\"`
+                     -TaskName "Microsoft-Windows-DiskDiagnosticDataCollector"
+```
+
+##### Notes:
+
+ * Reports disk and system information to Microsoft as part of CEIP
+
+
+#### Device
+
+Disables the scheduled task `\Microsoft\Windows\Device Information\Device`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Device Information\"`
+                      -TaskName "Device"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Device Information\"`
+                     -TaskName "Device"
+```
+
+##### Notes:
+
+ * Runs `devicecensus.exe`, which collects device information for Windows diagnostic data
+
+
+#### Device User
+
+Disables the scheduled task `\Microsoft\Windows\Device Information\Device User`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Device Information\"`
+                      -TaskName "Device User"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Device Information\"`
+                     -TaskName "Device User"
+```
+
+##### Notes:
+
+ * Runs `devicecensus.exe` for the signed in user, which collects device information for Windows diagnostic data
+
+
+#### DmClient
+
+Disables the scheduled task `\Microsoft\Windows\Feedback\Siuf\DmClient`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Feedback\Siuf\"`
+                      -TaskName "DmClient"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Feedback\Siuf\"`
+                     -TaskName "DmClient"
+```
+
+##### Notes:
+
+ * Runs `dmclient.exe`, which downloads the questions used by Windows feedback prompts (System Initiated User Feedback)
+
+
+#### DmClientOnScenarioDownload
+
+Disables the scheduled task `\Microsoft\Windows\Feedback\Siuf\DmClientOnScenarioDownload`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Feedback\Siuf\"`
+                      -TaskName "DmClientOnScenarioDownload"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Feedback\Siuf\"`
+                     -TaskName "DmClientOnScenarioDownload"
+```
+
+##### Notes:
+
+ * Runs `dmclient.exe`, which downloads the questions used by Windows feedback prompts (System Initiated User Feedback)
+
+
+#### SustainabilityTelemetry
+
+Disables the scheduled task `\Microsoft\Windows\Sustainability\SustainabilityTelemetry`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Sustainability\"`
+                      -TaskName "SustainabilityTelemetry"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\Windows\Sustainability\"`
+                     -TaskName "SustainabilityTelemetry"
+```
+
+##### Notes:
+
+ * Sends sustainability telemetry events
+
+
 
 ### Tips
 
@@ -1654,6 +1934,29 @@ Uninstalls `Xbox` using [winget](https://learn.microsoft.com/en-us/windows/packa
 ```ps
 winget uninstall --name "Xbox" --exact --all-versions
 ```
+
+
+#### XblGameSaveTask
+
+Disables the scheduled task `\Microsoft\XblGameSave\XblGameSaveTask`.
+
+##### Command to manually apply:
+
+```ps
+Disable-ScheduledTask -TaskPath "\Microsoft\XblGameSave\"`
+                      -TaskName "XblGameSaveTask"
+```
+
+##### Command to manually revert:
+
+```ps
+Enable-ScheduledTask -TaskPath "\Microsoft\XblGameSave\"`
+                     -TaskName "XblGameSaveTask"
+```
+
+##### Notes:
+
+ * Syncs Xbox game saves. Not needed once the Xbox apps are removed
 
 
 

@@ -442,7 +442,15 @@
             true,
             [
                 new UninstallByNameJob("Windows Maps"),
-                new DisableServiceJob("MapsBroker")
+                new DisableServiceJob("MapsBroker"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Maps",
+                    "MapsToastTask",
+                    Notes: " * Shows Maps related notifications"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Maps",
+                    "MapsUpdateTask",
+                    Notes: " * Checks for updates to maps downloaded for offline use")
             ]),
         new("Media Player", true, new UninstallByNameJob("Windows Media Player")),
         new("Mixed Reality Portal", true, new UninstallByNameJob("Mixed Reality Portal")),
@@ -782,7 +790,56 @@
                 new DisableScheduledTaskJob(
                     @"\Microsoft\Windows\Application Experience",
                     "MareBackup",
-                    Notes: " * Runs `CompatTelRunner.exe` (shown as `Microsoft Compatibility Telemetry` in Task Manager) to update the software inventory, run the compatibility appraiser, and back up compatibility data")
+                    Notes: " * Runs `CompatTelRunner.exe` (shown as `Microsoft Compatibility Telemetry` in Task Manager) to update the software inventory, run the compatibility appraiser, and back up compatibility data"),
+                new RegistryValueJob(
+                    RegistryHive.LocalMachine,
+                    @"SOFTWARE\Policies\Microsoft\SQMClient\Windows",
+                    "CEIPEnable",
+                    0,
+                    1,
+                    "CEIPEnable",
+                    Notes:
+                    """
+                    * Opts all users out of the Windows Customer Experience Improvement Program (CEIP), which collects hardware configuration and usage data
+                    * The CEIP scheduled tasks below, the Application Telemetry engine, and the Inventory Collector do nothing when CEIP is off
+                    * Group policy: `Computer Configuration` > `Administrative Templates` > `System` > `Internet Communication Management` > `Internet Communication settings` > `Turn off Windows Customer Experience Improvement Program`
+                    """),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Customer Experience Improvement Program",
+                    "Consolidator",
+                    Notes: " * Runs `wsqmcons.exe`, which collects and sends CEIP usage data to Microsoft"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Customer Experience Improvement Program",
+                    "UsbCeip",
+                    Notes: " * Collects USB statistics and sends them to Microsoft as part of CEIP"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Autochk",
+                    "Proxy",
+                    Notes: " * Collects and uploads autochk (disk check) usage data as part of CEIP"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\DiskDiagnostic",
+                    "Microsoft-Windows-DiskDiagnosticDataCollector",
+                    Notes: " * Reports disk and system information to Microsoft as part of CEIP"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Device Information",
+                    "Device",
+                    Notes: " * Runs `devicecensus.exe`, which collects device information for Windows diagnostic data"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Device Information",
+                    "Device User",
+                    Notes: " * Runs `devicecensus.exe` for the signed in user, which collects device information for Windows diagnostic data"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Feedback\Siuf",
+                    "DmClient",
+                    Notes: " * Runs `dmclient.exe`, which downloads the questions used by Windows feedback prompts (System Initiated User Feedback)"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Feedback\Siuf",
+                    "DmClientOnScenarioDownload",
+                    Notes: " * Runs `dmclient.exe`, which downloads the questions used by Windows feedback prompts (System Initiated User Feedback)"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\Windows\Sustainability",
+                    "SustainabilityTelemetry",
+                    Notes: " * Sends sustainability telemetry events")
             ]),
         new(
             "Text and Image Generation",
@@ -932,6 +989,10 @@
                 new UninstallByNameJob("Xbox Game Bar"),
                 new UninstallByNameJob("Xbox Accessories"),
                 new UninstallByNameJob("Xbox"),
+                new DisableScheduledTaskJob(
+                    @"\Microsoft\XblGameSave",
+                    "XblGameSaveTask",
+                    Notes: " * Syncs Xbox game saves. Not needed once the Xbox apps are removed"),
             ]),
     ];
 }
