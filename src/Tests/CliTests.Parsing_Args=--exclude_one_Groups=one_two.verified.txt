@@ -2,5 +2,5 @@
   receivedExcludes: [
     one
   ],
-  console: 
+  console:
 }

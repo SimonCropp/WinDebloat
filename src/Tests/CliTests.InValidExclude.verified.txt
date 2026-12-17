@@ -3,5 +3,5 @@
   receivedExcludes: [
     id
   ],
-  console: 
+  console:
 }
